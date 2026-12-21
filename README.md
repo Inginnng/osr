@@ -1,182 +1,151 @@
-# OSR — Open Science Reciprocity (`OSR-1.0`) & W3C `TDMRep` Toolkit
+# Open Science Reciprocity License 1.0 (`OSR-1.0`)
 
-![OSR-1.0 License](./assets/badge-osr-1.0.svg)
-![EU AI Act Art. 53 TDMRep](./assets/badge-tdmrep-art53.svg)
-[![CI](https://github.com/Inginnng/osr/actions/workflows/ci.yml/badge.svg)](https://github.com/Inginnng/osr/actions/workflows/ci.yml)
+![License: OSR-1.0](./badge.svg)
 
 **English** | [简体中文](./README_CN.md)
 
-**OSR (`OSR-1.0`)** is a non-discriminatory **Open Science Reciprocity** protocol and zero-dependency W3C `TDMRep` / **EU AI Act Article 53(1)(c)** enforcement toolkit.
+> **MIT freedom for all software and human use. Reciprocal scientific freedom for AI model training.**
 
-It ensures that any AI lab training on public code, research prose, documentation, or benchmarks cannot **pull up the ladder**—ingesting the open commons while contractually banning external researchers from conducting foundational LLM pre-training, architecture, tokenizer, optimizer, or scaling-law research.
-
----
-
-## Why Single-Vendor Protest Licenses & Static IP Blocklists Fail
-
-When a closed frontier lab restricts external researchers from doing pre-training science while exempting its own internal models, two intuitive developer reactions emerge: **entity-named licenses** (e.g., *"MIT + No [Company]"*) and **ASN/IP firewall blocklists**. Both have structural blind spots:
-
-| Dimension | Entity-Named License (`MIT + No X`) | ASN / IP Blocklists | **`OSR-1.0` + W3C `TDMRep` (`osr`)** |
-| :--- | :--- | :--- | :--- |
-| **Industry Contagion** | Fails if *another* closed lab copies the exact same pre-training ban next month | Only blocks one company's direct ASNs | **Universal rule**: automatically disqualifies *any* closed model imposing asymmetric scientific bans |
-| **Affiliate / Broker Bypass** | Vulnerable to subsidiary restructuring or third-party dataset brokers | Easily bypassed via Common Crawl, GH Archive, or cloud proxy pools | **Follows the data**: reservation attaches via machine-readable `tdmrep.json` + ODRL 2.2 metadata |
-| **Enforcement Cost** | Requires an indie author to fund multi-million-dollar cross-border civil litigation | Purely defensive at origin HTTP layer | **Statutory EU regulatory hook**: triggers **EU AI Act Art. 53(1)(c)** (fines up to **3% global turnover / EUR 15M** under Art. 101) |
-| **Policy Leverage (Cure)** | Permanent vendetta blacklist with no off-ramp | No policy mechanism | **GPL-style automatic cure**: compliance restores automatically if the lab drops its research ban or opens weights |
-| **Auditability** | Black-box model weights make unauthorized ingestion unprovable | No post-hoc detection if scraped via mirror | **Cryptographic Canary Traps**: 128-bit synthetic specs under `robots.txt` `Disallow` prove circumvention + ingestion |
+**`OSR-1.0`** is a plain, non-discriminatory license designed to prevent **scientific ladder-pulling**: closed AI labs ingesting public code, research papers, documentation, and benchmarks to train frontier models, while contractually or technically prohibiting external researchers from using those models for foundational AI and pre-training research.
 
 ---
 
-## How the Three-Layer Mechanism Works
+## Why `OSR-1.0` Instead of `"MIT + No [Company]"`?
 
-```mermaid
-flowchart LR
-  A["Public Repo / Docs / Blog"] --> B["Layer 1: OSR-1.0 Reciprocity Grant"]
-  A --> C["Layer 2: W3C TDMRep + ODRL 2.2"]
-  A --> D["Layer 3: Disallowed Canary Spec"]
-  B --> E{"Trained Model Meets Parity?"}
-  E -- "Open Weights OR No Research Censorship" --> F["Royalty-Free TDM Permitted"]
-  E -- "Closed Weights + Asymmetric Pretraining Ban" --> G["TDM Authorization Revoked"]
-  C --> H["EU AI Act Art. 53(1)(c) & DSM Art. 4(3) Statutory Duty"]
-  D --> I["Black-Box Completion Probe -> EU AI Office Dossier"]
-  G --> H
-  H --> I
-```
+Entity-named protest licenses (such as `MITNC`) express justified frustration, but suffer from three structural flaws that `OSR-1.0` resolves:
 
-1. **Layer 1 — Non-Discriminatory Scientific Reciprocity (`OSR-1.0`)**
-   - **100% MIT Freedom for Software & Humans**: Running, compiling, modifying, packaging, and commercial software distribution remain completely unrestricted.
-   - **Reciprocal AI Training Condition**: Text and Data Mining (TDM) and model training are royalty-free **if and only if** every resulting AI system either **(a) releases open weights**, or **(b) imposes zero asymmetric contractual/technical bans on lawful foundational AI research** (pre-training, tokenization, data curation, optimizers, scaling laws).
-2. **Layer 2 — Statutory Machine-Readable Reservation (W3C `TDMRep` + ODRL 2.2)**
-   - Under **Article 4(3) of EU Directive 2019/790 (DSM)**, plain-English `LICENSE` text on the web is often deemed insufficient to opt out of commercial TDM; reservations *must* be **machine-readable**.
-   - Under **Article 53(1)(c) of Regulation (EU) 2024/1689 (EU AI Act)**, every General-Purpose AI (GPAI) provider operating in the EU—*regardless of where training took place* (Recital 106)—is legally mandated to honor machine-readable Art. 4(3) reservations.
-   - `osr` deploys `/.well-known/tdmrep.json`, HTTP `tdm-reservation: 1` headers, and a formal **ODRL 2.2 JSON-LD policy** (`profile: "http://www.w3.org/ns/tdmrep"`).
-3. **Layer 3 — Cryptographic Canary Traps & Black-Box Verification**
-   - `osr canary` generates deterministic, high-entropy synthetic protocol specifications inside `/.canary/`, explicitly `Disallow`ed in `robots.txt` and tagged `<meta name="tdm-reservation" content="1">` with a SHA-256 commitment manifest.
-   - Honest search engines and compliant crawlers never touch `/.canary/`. If a closed model autocompletes your synthetic 64-bit hex preamble or fault mnemonic, you have reproducible proof of **both** `robots.txt` circumvention and unauthorized TDM ingestion.
+| Dimension | Entity-Named Blacklist (`MIT + No X`) | **`OSR-1.0` (Open Science Reciprocity)** |
+| :--- | :--- | :--- |
+| **Target** | Names one specific company | **Names zero companies** — defines a universal rule of scientific reciprocity |
+| **Industry Contagion** | Fails the moment *another* closed lab copies the exact same pre-training research ban | **Future-proof**: any lab adopting asymmetric scientific restrictions automatically loses training rights |
+| **Affiliate Loopholes** | Vulnerable to corporate restructuring or third-party dataset intermediaries | **Follows the resulting model**: applies to *any* AI system trained in whole or in part on the Work |
+| **Policy Leverage** | Permanent blacklist with no off-ramp | **GPL-style automatic cure**: compliance restores automatically if a lab drops its research ban or releases open weights |
 
 ---
 
-## 30-Second Quickstart
+## Full License Text
 
-Requires Node.js >= 18 (zero external npm dependencies).
+```text
+Open Science Reciprocity License 1.0 (OSR-1.0)
+==============================================
 
-### Option A: Full `OSR-1.0` Mode (Recommended for AI research repos, benchmarks, datasets, blogs, and standalone apps)
+Copyright (c) <YEAR> <COPYRIGHT HOLDERS>
 
-```bash
-npx github:Inginnng/osr init . \
-  --mode full \
-  --holder "Your Name or Lab" \
-  --url "https://yourdomain.dev" \
-  --with-canary
-```
+1. Definitions
+--------------
+"Work" means the software, source code, documentation, research prose,
+datasets, benchmarks, or other copyrightable material distributed under this
+License.
 
-This creates:
-- `LICENSE` — Full `OSR-1.0` license text
-- `.well-known/tdmrep.json` — W3C TDM Reservation (`tdm-reservation: 1`)
-- `.policies/tdm-policy.json` — W3C ODRL 2.2 JSON-LD machine-readable reciprocity policy
-- `.canary/` & `robots.txt` — High-entropy canary specification, SHA-256 commitment manifest, and `Disallow: /.canary/` rule
+"AI System" means any machine-learning model, neural network, foundation model,
+or automated inference service trained, pre-trained, fine-tuned, aligned,
+evaluated, or distilled (in whole or in part, directly or via synthetic
+outputs) using the Work.
 
-### Option B: Dual-Track Mode (`MIT` Code + `OSR-TDM-1.0` Docs/Benchmarks/Web)
+"Foundational AI Research" means lawful scientific or engineering inquiry into
+machine-learning systems, expressly including model architecture design,
+tokenization, training data curation and filtering, optimization algorithms,
+scaling-law estimation, pre-training methodology, weight inspection, and
+reproducible benchmarking.
 
-Need your executable library code to remain 100% unmodified OSI `MIT` / `Apache-2.0` for strict corporate or Linux distro linking, while locking down your documentation, research notes, benchmarks, and web endpoints under EU AI Act Art. 53?
+"Standard Software Use" means any act of running, compiling, linking, copying,
+modifying, merging, publishing, distributing, sublicensing, or selling copies
+of the Work other than for training or aligning an AI System.
 
-```bash
-npx github:Inginnng/osr init . \
-  --mode dual \
-  --holder "Your Name or Lab" \
-  --url "https://docs.yourdomain.dev"
-```
+2. Unrestricted Software & Human Grant (MIT Baseline)
+-----------------------------------------------------
+Permission is hereby granted, free of charge, to any person or entity obtaining
+a copy of the Work, to deal in the Work without restriction for all Standard
+Software Use, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Work, and to
+permit persons to whom the Work is furnished to do so, subject only to keeping
+the above copyright notice and this permission notice in all copies or
+substantial portions of the Work.
 
----
+3. Conditional Grant for AI Training & Text and Data Mining (Scientific Reciprocity)
+------------------------------------------------------------------------------------
+Text and Data Mining (TDM) and AI System training rights are expressly reserved
+by the Copyright Holders, including pursuant to Article 4(3) of Directive (EU)
+2019/790 and Article 53(1)(c) of Regulation (EU) 2024/1689 (EU AI Act).
 
-## Edge & Web Server Enforcement (`tdm-reservation: 1`)
+Notwithstanding this reservation, a royalty-free, worldwide, non-exclusive
+license to perform TDM and to train, fine-tune, align, or evaluate an AI System
+on the Work is hereby granted to any person or entity, PROVIDED THAT every
+resulting AI System made available to third parties (whether via weights, API,
+hosted application, or commercial service) satisfies at least ONE of the
+following reciprocity conditions at all times:
 
-Serve statutory machine-readable HTTP headers across every response on your blog, documentation site, or self-hosted Git forge:
+  (a) Open Weights Parity: The complete model weights, tokenizer configuration,
+      and inference architecture required to execute and study the AI System
+      are publicly released under an unrestricted open license; OR
 
-```bash
-# Generate a ready-to-deploy Cloudflare Worker
-npx github:Inginnng/osr edge --target cloudflare --url "https://yourdomain.dev" --out worker.js
+  (b) Open Science Parity (No Ladder-Pulling): Neither the Terms of Service,
+      Acceptable Use Policy, commercial agreements, nor intentional behavioral
+      or technical refusal filters of the AI System prohibit, restrict,
+      penalize, or throttle external users from using the AI System to conduct
+      Foundational AI Research—where such capabilities remain available to the
+      provider's own internal researchers, affiliates, or commercial partners.
 
-# Or generate snippets for Nginx, Caddy, Vercel, or Netlify
-npx github:Inginnng/osr edge --target nginx   --url "https://yourdomain.dev"
-npx github:Inginnng/osr edge --target caddy   --url "https://yourdomain.dev"
-npx github:Inginnng/osr edge --target vercel  --url "https://yourdomain.dev" --out vercel.json
-npx github:Inginnng/osr edge --target netlify --url "https://yourdomain.dev" --out _headers
-```
+4. Automatic Termination & Cure
+-------------------------------
+If a provider deploys, markets, or updates an AI System trained in whole or in
+part on the Work (or updates its policies) in violation of Section 3, all TDM
+and AI training permissions granted under Section 3 terminate automatically and
+retroactively for that provider and its corporate affiliates.
 
-For static HTML `<head>` templates:
+Automatic Reinstatement (Cure): All permissions under Section 3 are
+automatically reinstated if, within thirty (30) days of public policy change or
+written notice, the provider permanently brings the AI System into compliance
+with either Section 3(a) (Open Weights Parity) or Section 3(b) (Open Science
+Parity).
 
-```html
-<meta name="tdm-reservation" content="1">
-<meta name="tdm-policy" content="https://raw.githubusercontent.com/Inginnng/osr/main/spec/tdm-policy-osr-1.0.json">
-```
-
----
-
-## Auditing & Regulatory Escalation
-
-### 1. Verify Local Repository or Live Domain Compliance
-
-```bash
-# Audit local repository files & canary SHA-256 integrity
-npx github:Inginnng/osr verify .
-
-# Audit live HTTP headers, /.well-known/tdmrep.json, and ODRL JSON-LD policy
-npx github:Inginnng/osr verify https://yourdomain.dev
-```
-
-### 2. Check a Model Response Against Your Canary Manifest
-
-```bash
-npx github:Inginnng/osr canary check \
-  --manifest .canary/canary-manifest.json \
-  --response "<paste model completion output>"
-```
-
-### 3. Generate an EU AI Act Article 53(1)(c) Non-Compliance Dossier
-
-```bash
-npx github:Inginnng/osr report \
-  --holder "Your Name or Lab" \
-  --email "legal@yourdomain.dev" \
-  --url "https://yourdomain.dev" \
-  --provider "Example Frontier Lab, PBC" \
-  --model "FrontierModel-Opus" \
-  --policy-url "https://example.com/research-restrictions" \
-  --out art53-regulatory-notice.md
+5. No Warranty
+--------------
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
 ```
 
 ---
 
-## Use in GitHub Actions
+## How to Adopt
 
-Automatically enforce `OSR-1.0` and W3C `TDMRep` integrity in CI:
+### 1. Drop `LICENSE` into your repository
 
-```yaml
-- name: Verify OSR-1.0 & W3C TDMRep Compliance
-  uses: Inginnng/osr@main
-  with:
-    target: '.'
+```bash
+curl -fsSL https://raw.githubusercontent.com/Inginnng/osr/main/LICENSE -o LICENSE
 ```
 
-### Add the README Badges
+Replace `<YEAR>` and `<COPYRIGHT HOLDERS>` at the top of `LICENSE`.
+
+*(Dual-Licensing Tip: If your library's executable code must remain under an unmodified OSI license such as `MIT` or `Apache-2.0` for downstream Linux distro packaging, keep your code under `MIT` and apply `OSR-1.0` to your documentation, benchmarks, research prose, and datasets via `LICENSE-DOCS`.)*
+
+### 2. Add the badge to your `README.md`
 
 ```markdown
-[![License: OSR-1.0](https://raw.githubusercontent.com/Inginnng/osr/main/assets/badge-osr-1.0.svg)](https://github.com/Inginnng/osr)
-[![EU AI Act Art. 53: TDMRep](https://raw.githubusercontent.com/Inginnng/osr/main/assets/badge-tdmrep-art53.svg)](https://github.com/Inginnng/osr)
+[![License: OSR-1.0](https://raw.githubusercontent.com/Inginnng/osr/main/badge.svg)](https://github.com/Inginnng/osr)
 ```
 
 ---
 
-## FAQ & Legal Notes
+## FAQ
 
-**Is `OSR-1.0` an OSI-approved "Open Source" license?**  
-No license that places conditions on how a work is used for AI training qualifies under a strict reading of OSD #6 (*No Discrimination Against Fields of Endeavor*). Unlike entity blacklists (which also violate OSD #5 by targeting named companies), `OSR-1.0` operates as a **non-discriminatory reciprocal commons license** (analogous to Copyleft / Reverse-RAIL): anyone—including any commercial frontier lab—enjoys automatic, royalty-free training rights so long as they do not strip downstream users of foundational scientific research freedom. If you require strict unmodified OSI licensing on library code, use `--mode dual`.
+**Who qualifies automatically for free AI training under `OSR-1.0`?**  
+- Every **open-weights** release (academic, community, or commercial) qualifies automatically under **Section 3(a)**.
+- Every **proprietary / API model** that does *not* impose asymmetric prohibitions on foundational and pre-training AI research qualifies automatically under **Section 3(b)**.
 
-**Disclaimer**: `OSR-1.0` and the `osr` toolkit are provided for technical rights reservation and open-science advocacy and do not constitute formal legal advice. Consult qualified legal counsel for jurisdiction-specific enforcement.
+**Who loses AI training rights?**  
+Only closed-weights providers that restrict external users from conducting lawful foundational AI research (tokenizers, data curation, architectures, optimizers, scaling laws, pre-training) while retaining unrestricted capabilities internally.
 
----
+**Is `OSR-1.0` OSI-certified "Open Source"?**  
+No license that places conditions on AI training qualifies under a strict reading of OSD #6 (*No Discrimination Against Fields of Endeavor*). Unlike entity-named blacklists (which also target specific named organizations), `OSR-1.0` is a **non-discriminatory reciprocal commons license** (similar in philosophy to Copyleft): anyone enjoys automatic permission so long as they uphold scientific reciprocity.
 
-## Repository License (Self-Dogfooding Dual-Track)
+**What about technical enforcement (`tdmrep.json`, HTTP headers) or black-box scraping forensics?**  
+To keep this repository strictly focused on the license text itself, technical enforcement and forensic auditing live in two separate, license-agnostic projects:
+- **[`tdmrep`](https://github.com/Inginnng/tdmrep)** — W3C `TDMRep` & ODRL 2.2 machine-readable headers, edge configs, and EU AI Act Art. 53 compliance verifier.
+- **[`canary-trap`](https://github.com/Inginnng/canary-trap)** — High-entropy synthetic canary traps and black-box LLM memorization probes for detecting `robots.txt` circumvention.
 
-- **CLI & Toolkit Source Code**: [MIT License](./LICENSE) (unrestricted software integration)
-- **Specifications, Documentation & Web TDM Rights**: [OSR-TDM-1.0](./LICENSE-TDM) (`tdm-reservation: 1` enforced via [`.well-known/tdmrep.json`](./.well-known/tdmrep.json))
+*Disclaimer: Provided for open-science licensing and rights reservation; does not constitute formal legal advice.*

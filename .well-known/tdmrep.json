@@ -1,7 +1,0 @@
-[
-  {
-    "location": "/",
-    "tdm-reservation": 1,
-    "tdm-policy": "https://raw.githubusercontent.com/Inginnng/osr/main/spec/tdm-policy-osr-1.0.json"
-  }
-]
