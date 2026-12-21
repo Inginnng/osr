@@ -1,0 +1,38 @@
+{
+  "name": "osr-cli",
+  "version": "1.0.0",
+  "description": "Open Science Reciprocity (OSR-1.0) & W3C TDMRep (EU AI Act Art. 53) machine-readable enforcement and canary auditing toolkit.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "osr": "./bin/osr.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "licenses/",
+    "spec/",
+    "assets/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify-self": "node ./bin/osr.mjs verify ."
+  },
+  "keywords": [
+    "osr",
+    "open-science-reciprocity",
+    "tdmrep",
+    "odrl",
+    "eu-ai-act",
+    "article-53",
+    "ai-license",
+    "pretraining",
+    "canary-watermark"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

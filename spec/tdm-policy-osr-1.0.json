@@ -1,0 +1,69 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "http://www.w3.org/ns/tdmrep.jsonld",
+    {
+      "osr": "https://github.com/Inginnng/osr/ns#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "vcard": "http://www.w3.org/2006/vcard/ns#"
+    }
+  ],
+  "@type": "Offer",
+  "profile": "http://www.w3.org/ns/tdmrep",
+  "uid": "https://raw.githubusercontent.com/Inginnng/osr/main/spec/tdm-policy-osr-1.0.json",
+  "dcterms:title": "Open Science Reciprocity 1.0 (OSR-1.0) Machine-Readable TDM Policy",
+  "dcterms:description": "Permits royalty-free Text and Data Mining (TDM) and AI model training if and only if resulting AI systems either release open weights or refrain from imposing asymmetric prohibitions on foundational and pre-training AI research. Enforced under Directive (EU) 2019/790 Art. 4(3) and Regulation (EU) 2024/1689 (EU AI Act) Art. 53(1)(c).",
+  "dcterms:license": "https://raw.githubusercontent.com/Inginnng/osr/main/licenses/OSR-1.0.txt",
+  "assigner": {
+    "uid": "https://github.com/Inginnng/osr",
+    "vcard:fn": "Copyright Holder (OSR-1.0 Adopter)"
+  },
+  "permission": [
+    {
+      "action": "tdm:mine",
+      "constraint": [
+        {
+          "or": [
+            {
+              "leftOperand": "osr:modelDistribution",
+              "operator": "eq",
+              "rightOperand": "open-weights"
+            },
+            {
+              "leftOperand": "osr:asymmetricPretrainingResearchBan",
+              "operator": "eq",
+              "rightOperand": "false"
+            }
+          ]
+        }
+      ],
+      "duty": [
+        {
+          "action": "attribute",
+          "dcterms:description": "Preserve OSR-1.0 copyright and TDM reservation notices in dataset provenance manifests."
+        }
+      ]
+    }
+  ],
+  "prohibition": [
+    {
+      "action": "tdm:mine",
+      "constraint": [
+        {
+          "and": [
+            {
+              "leftOperand": "osr:modelDistribution",
+              "operator": "neq",
+              "rightOperand": "open-weights"
+            },
+            {
+              "leftOperand": "osr:asymmetricPretrainingResearchBan",
+              "operator": "eq",
+              "rightOperand": "true"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
